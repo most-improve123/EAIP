@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EAI441 — Panel IoT</title>
+  <link rel="icon" href="img/barcelonalogo.jpg">
+  <link rel="stylesheet" href="css/style.css?v=13">
+  <script src="js/app.js?v=13" defer></script>
+</head>
+<body>
+  <div class="bg-neon"></div>
+
+  <header class="navbar glass">
+    <div class="brand">
+      <img src="img/barcelonalogo.jpg" alt="Escudo FC Barcelona" />
+      <div>
+        <h1>EAI441 — Panel IoT</h1>
+        <div class="muted small">Motor DC con L293D + Ultrasonido HC-SR04 — API HTTP en Arduino</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- Integrantes -->
+      <div class="card span-12 glass">
+        <h2 class="title">Integrantes</h2>
+        <div class="team">
+          <div class="person glass-sm">
+            <img src="img/integrante1.jpeg" alt="Integrante 1">
+            <div><strong>Valladares</strong><div class="muted small">Integrante 1</div></div>
+          </div>
+          <div class="person glass-sm">
+            <img src="img/integrante2.jpg" alt="Integrante 2">
+            <div><strong>Quijano</strong><div class="muted small">Integrante 2</div></div>
+          </div>
+          <div class="person glass-sm">
+            <img src="img/integrante3.jpg" alt="Integrante 3">
+            <div><strong>Arturo</strong><div class="muted small">Integrante 3</div></div>
+          </div>
+          <div class="person glass-sm">
+            <img src="img/integrante4.jpg" alt="Integrante 4">
+            <div><strong>Levi</strong><div class="muted small">Integrante 4</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API / Conexión -->
+      <div class="card span-6 glass">
+        <h2 class="title">API / Conexión</h2>
+        <div class="muted small">IP del Arduino (ej. <code>http://192.168.0.12</code>)</div>
+        <input id="ip" class="input" type="text" placeholder="http://192.168.0.12" />
+        <div class="controls">
+          <button id="btnSave" class="btn btn-outline">Guardar IP</button>
+          <button id="btnTest" class="btn btn-accent">Probar /api/state</button>
+        </div>
+        <div id="status" class="small muted top-gap">Sin probar…</div>
+      </div>
+
+      <!-- Lectura del sensor -->
+      <div class="card span-6 glass">
+        <h2 class="title">Lectura de Ultrasonido</h2>
+        <div class="stat">
+          <span id="dist">—</span> <span class="muted">cm</span>
+        </div>
+        <div id="badge" class="pill pill-warn">Sin datos</div>
+      </div>
+
+      <!-- Control del motor -->
+      <div class="card span-12 glass">
+        <h2 class="title">Control del Motor</h2>
+        <div class="controls">
+          <button id="btnRight" class="btn btn-right">Derecha</button>
+          <button id="btnLeft"  class="btn btn-left">Izquierda</button>
+          <button id="btnStop"  class="btn btn-stop">Detener</button>
+          <button id="btnAuto"  class="btn btn-sensor">Sensor: Activar/Desactivar</button>
+        </div>
+        <div id="mstate" class="small muted top-gap">Motor: — | Autopilot: —</div>
+        <div class="small muted top-gap">
+          Regla: 10–20 cm → Derecha · 20–30 cm → Izquierda · Fuera → Stop
+        </div>
+      </div>
+
+      <!-- Tarjeta extra con imagen del Barça -->
+      <div class="card span-12 glass media-card">
+        <img class="club" src="img/imgbarcelona.jpg" alt="FC Barcelona" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot muted">© Proyecto EAI441</footer>
+</body>
+</html>

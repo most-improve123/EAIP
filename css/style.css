@@ -1,0 +1,382 @@
+/* ======== Tema NEÓN oscuro (azul/negro con halo rojo) ======== */
+:root {
+    --bg0: #05070d;
+    --bg1: #0b1020;
+    --ink: #e5e7eb;
+    --muted: #9aa3b2;
+    --border: #2a3344;
+    --card: #0e1424cc;
+    /* translúcido */
+    --accent: #60a5fa;
+    /* azul */
+    --accent-2: #22d3ee;
+    /* cian */
+    --danger: #f43f5e;
+    /* rojo */
+    --warn: #f59e0b;
+    /* ámbar */
+    --ok: #22c55e;
+    /* verde */
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    --glass-blur: 10px;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    color: var(--ink);
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(244, 63, 94, .25), transparent 55%),
+        radial-gradient(800px 400px at 10% 120%, rgba(96, 165, 250, .25), transparent 60%),
+        linear-gradient(160deg, var(--bg0), var(--bg1));
+    overflow-x: hidden;
+}
+
+/* capa extra de glow animado */
+.bg-neon {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(600px 300px at 85% 20%, rgba(244, 63, 94, .28), transparent 55%),
+        radial-gradient(900px 500px at 5% 80%, rgba(34, 211, 238, .22), transparent 60%);
+    filter: blur(30px);
+    animation: pulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        opacity: .75;
+        transform: scale(1)
+    }
+
+    to {
+        opacity: .95;
+        transform: scale(1.03)
+    }
+}
+
+code {
+    background: #121a2b;
+    padding: 2px 6px;
+    border-radius: 8px;
+    color: #cbd5e1
+}
+
+/* ======== Layout ======== */
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px
+}
+
+.span-12 {
+    grid-column: span 12
+}
+
+.span-6 {
+    grid-column: span 6
+}
+
+@media (max-width:920px) {
+    .span-6 {
+        grid-column: span 12
+    }
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: saturate(120%) blur(var(--glass-blur));
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain
+}
+
+h1 {
+    font-size: 1.3rem;
+    margin: 0
+}
+
+.title {
+    margin: 0 0 6px 0;
+    font-size: 1.1rem
+}
+
+.glass {
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: saturate(140%) blur(var(--glass-blur))
+}
+
+.glass-sm {
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: saturate(140%) blur(6px)
+}
+
+.card {
+    padding: 16px
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.small {
+    font-size: .9rem
+}
+
+.top-gap {
+    margin-top: 8px
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px
+}
+
+.person {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px
+}
+
+.person img {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    object-fit: cover;
+    background: #0c1222
+}
+
+/* ======== Inputs & Pills ======== */
+.input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0b1324;
+    color: var(--ink);
+    outline: none;
+}
+
+.input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .2)
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 8px 12px;
+    margin-top: 8px
+}
+
+.pill-ok {
+    background: rgba(34, 197, 94, .15);
+    color: #a7f3d0;
+    border: 1px solid rgba(34, 197, 94, .35)
+}
+
+.pill-warn {
+    background: rgba(245, 158, 11, .15);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, .35)
+}
+
+.pill-danger {
+    background: rgba(244, 63, 94, .15);
+    color: #fecdd3;
+    border: 1px solid rgba(244, 63, 94, .35)
+}
+
+/* ======== Stats ======== */
+.stat {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: .5px
+}
+
+/* ======== Botones ======== */
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px
+}
+
+.btn {
+    position: relative;
+    border: 1px solid var(--border);
+    background: #0b1324;
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(59, 130, 246, .18)
+}
+
+.btn:active {
+    transform: translateY(0)
+}
+
+.btn-outline {
+    border-color: #3b4661
+}
+
+.btn-accent {
+    border-color: #3b82f6;
+    background: linear-gradient(180deg, #0b1324, #0f1830)
+}
+
+.btn-accent:hover {
+    box-shadow: 0 8px 22px rgba(59, 130, 246, .25)
+}
+
+.btn-right {
+    border-color: #3b82f6;
+    background: linear-gradient(180deg, #0b1a38, #10224a);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, .0)
+}
+
+.btn-right:hover {
+    box-shadow: 0 0 25px rgba(59, 130, 246, .25)
+}
+
+.btn-right.is-active {
+    border-color: var(--danger);
+    background: linear-gradient(180deg, #301018, #4a1020);
+    box-shadow: 0 0 28px rgba(244, 63, 94, .45)
+}
+
+.btn-left {
+    border-color: #22c55e;
+    background: linear-gradient(180deg, #0b1a2a, #0e2232)
+}
+
+.btn-left:hover {
+    box-shadow: 0 0 25px rgba(34, 197, 94, .25)
+}
+
+.btn-left.is-active {
+    border-color: var(--danger);
+    background: linear-gradient(180deg, #301018, #4a1020);
+    box-shadow: 0 0 28px rgba(244, 63, 94, .45)
+}
+
+.btn-stop {
+    border-color: #64748b;
+    background: linear-gradient(180deg, #121826, #151d2e)
+}
+
+.btn-stop:hover {
+    box-shadow: 0 0 25px rgba(100, 116, 139, .25)
+}
+
+.btn-stop.is-active {
+    border-color: #eab308;
+    background: linear-gradient(180deg, #2a1d0b, #3a260e);
+    box-shadow: 0 0 28px rgba(234, 179, 8, .45)
+}
+
+.btn-sensor {
+    border-color: #22d3ee;
+    background: linear-gradient(180deg, #0b1a2a, #0a1f2c)
+}
+
+.btn-sensor:hover {
+    box-shadow: 0 0 25px rgba(34, 211, 238, .25)
+}
+
+.btn-sensor.is-active {
+    border-color: #22d3ee;
+    background: linear-gradient(180deg, #06202b, #083140);
+    box-shadow: 0 0 28px rgba(34, 211, 238, .45)
+}
+
+/* --- Media card Barça (NUEVO) --- */
+.media-card{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  /* el alto del cuadro: crece según pantalla */
+  height: clamp(260px, 42vh, 460px);
+  padding: 20px;           /* marco interno */
+}
+
+.media-card .club{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;     /* no recorta la imagen */
+  border-radius: 14px;
+  filter: drop-shadow(0 0 24px rgba(244,63,94,.40))
+          drop-shadow(0 0 12px rgba(59,130,246,.30));
+}
+
+/* ======== Footer ======== */
+.foot {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted)
+}
+
+/* === Sensor: ON (verde) / OFF (rojo) === */
+.btn-sensor.is-on{
+  border-color:#22c55e;
+  background:linear-gradient(180deg,#0b2a1c,#0f3a26);
+  box-shadow:0 0 26px rgba(34,197,94,.45), 0 0 10px rgba(34,197,94,.35) inset;
+  color:#d1fae5;
+}
+
+.btn-sensor.is-off{
+  border-color:#f43f5e;
+  background:linear-gradient(180deg,#301018,#4a1020);
+  box-shadow:0 0 26px rgba(244,63,94,.45), 0 0 10px rgba(244,63,94,.35) inset;
+  color:#ffe4e6;
+}
